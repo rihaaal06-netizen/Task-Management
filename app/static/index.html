@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✓</span>
+      <div>
+        <h1>Task Manager</h1>
+        <p id="summary" class="summary">Loading…</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search" class="input search" type="search" placeholder="Search tasks…" aria-label="Search tasks" />
+      <select id="priority-filter" class="input" aria-label="Filter by priority">
+        <option value="">All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button id="new-task-btn" class="btn btn-primary" type="button">+ New task</button>
+    </div>
+  </header>
+
+  <main class="board" id="board">
+    <section class="column" data-status="todo">
+      <div class="column-head">
+        <h2>To do</h2>
+        <span class="count" data-count></span>
+      </div>
+      <div class="cards" data-dropzone></div>
+    </section>
+
+    <section class="column" data-status="in_progress">
+      <div class="column-head">
+        <h2>In progress</h2>
+        <span class="count" data-count></span>
+      </div>
+      <div class="cards" data-dropzone></div>
+    </section>
+
+    <section class="column" data-status="done">
+      <div class="column-head">
+        <h2>Done</h2>
+        <span class="count" data-count></span>
+      </div>
+      <div class="cards" data-dropzone></div>
+    </section>
+  </main>
+
+  <dialog id="task-dialog" class="dialog">
+    <form id="task-form" class="form" method="dialog">
+      <h2 id="dialog-title">New task</h2>
+      <input type="hidden" id="task-id" />
+
+      <label class="field">
+        <span>Title</span>
+        <input id="title" class="input" type="text" maxlength="200" required />
+      </label>
+
+      <label class="field">
+        <span>Description</span>
+        <textarea id="description" class="input" rows="4" maxlength="5000"></textarea>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Status</span>
+          <select id="status" class="input">
+            <option value="todo">To do</option>
+            <option value="in_progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Priority</span>
+          <select id="priority" class="input">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Due date</span>
+        <input id="due-date" class="input" type="date" />
+      </label>
+
+      <p id="form-error" class="error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
